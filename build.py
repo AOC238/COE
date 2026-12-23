@@ -72,7 +72,7 @@ def body(l,p):
         i=next(x for x in ISLANDS if x[0]==p[7:]);n=nm(i,l);f=c.FACTS.get(i[0],'')
         row=lambda a,b:f'<div><dt>{a}</dt><dd>{b}</dd></div>'
         dl=row(u['ename'],e(i[2])) if l=='ga' and i[2] else row(u['names'],f'<span lang="ga">{e(i[1])}</span>') if l=='en' else ''
-        dl+=row(u['county'],c.COUNTY[i[3]])+row(f'{u["pop"]} {u["p16"]}',num(i[4]) if i[4] is not None else u['nof'])+(row(f'{u["pop"]} {u["p22"]}',num(i[5])) if i[5] is not None else '')+(row(u['gt'],u['yes']) if i[6] else '')
+        dl+=row(u['county'],c.COUNTY[i[3]])+row(u["p16"],num(i[4]) if i[4] is not None else u['nof'])+(row(u["p22"],num(i[5])) if i[5] is not None else '')+(row(u['gt'],u['yes']) if i[6] else '')
         near=''.join(f'<li><a href="@island-{x[0]}">{e(nm(x,l))}</a></li>' for x in ISLANDS if x[3]==i[3] and x is not i)
         near=f'<h2>{u["near"]}{c.COUNTY[i[3]]}</h2><ul class="pts">{near}</ul>' if near else ''
         m=f'<div class="map">{mapsvg(l,i)}</div>' if i[7] else ''
@@ -148,8 +148,8 @@ def main():
     for a,b in{'news':'news/','contact-us':'contact/','calendar':'calendar/','submissions-2':'submissions/','the-islands-2':'islands/','author/mayo':'news/','category/island-housing':'news/','category/island-schools':'news/','tag/island-schools':'news/','':''}.items():
         q=f'index.php/{a}/' if a else 'index.php/';r='../'*q.count('/')+b
         write(f'{D}/{q}index.html',f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Irish Islands Federation</title><link rel="canonical" href="{SITE}/{b}"><meta http-equiv="refresh" content="0;url={r}"><a href="{r}">Continue to the new page</a></html>\n')
-    w=''.join(f'<div lang="{l}"><h1>{C[l].UI["nf"]}</h1><p>{C[l].UI["nfp"]}</p><p><a class="b" href="/{path(l,"home")}">{C[l].UI["nfb"]}</a></p></div>' for l in C)
-    write(D+'/404.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><link rel="stylesheet" href="/assets/style.css"></head><body><main class="w band two">{w}</main></body></html>\n')
+    w=''.join(f'<div lang="{l}"><h1>{C[l].UI["nf"]}</h1><p>{C[l].UI["nfp"]}</p><p><a class="b" href="{path(l,"home") or "./"}">{C[l].UI["nfb"]}</a></p></div>' for l in C)
+    write(D+'/404.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><script>document.write('<base href="'+(location.hostname.endsWith('.github.io')?'/'+location.pathname.split('/')[1]+'/':'/')+'">')</script><link rel="stylesheet" href="assets/style.css"></head><body><main class="w band two">{w}</main></body></html>\n')
     router='''<script>(()=>{const V=[...document.querySelectorAll('[data-v]')],show=first=>{const h=location.hash.slice(1);if(h&&!V.some(x=>x.dataset.v===h)&&document.getElementById(h)){document.getElementById(h).focus();return}
 const v=V.find(x=>x.dataset.v===h)||V[0];V.forEach(x=>x.hidden=x!==v);document.documentElement.lang=v.lang==='ga'?'ga':'en-IE';document.querySelectorAll('nav.open').forEach(n=>n.classList.remove('open'));document.querySelectorAll('.menu').forEach(b=>b.closeMenu());if(!first){scrollTo(0,0);v.querySelector('main').focus({preventScroll:true})}};
 addEventListener('hashchange',()=>show());show(true)})()</script>'''
