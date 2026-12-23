@@ -91,3 +91,4 @@ label{font-size:1.125rem}input,textarea,select{font-size:1.125rem;min-height:54p
 @media(max-width:560px){.util .w{justify-content:space-between;padding:0 4px}}
 @media(max-width:1100px){.js nav.main.open{max-height:calc(100dvh - 92px);overflow-y:auto}.menu{white-space:nowrap}}
 
+.b .ext{margin-left:.4em}

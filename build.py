@@ -115,6 +115,8 @@ def ics(d,n,w):
     a=D.date.fromisoformat(d);z=a+D.timedelta(1)
     return '\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Irish Islands Federation//EN','BEGIN:VEVENT',f'UID:{d}@oileain.net',f'DTSTAMP:{a:%Y%m%d}T000000Z',f'DTSTART;VALUE=DATE:{a:%Y%m%d}',f'DTEND;VALUE=DATE:{z:%Y%m%d}','SUMMARY:'+x(n),'LOCATION:'+x(w),'END:VEVENT','END:VCALENDAR',''])
 import datetime;TODAY=datetime.date.today().isoformat()
+# The not-found page must work both at name.github.io/repository/ and at the final domain
+BASE="""<script>document.write('<base href="'+(location.hostname.endsWith('.github.io')?'/'+location.pathname.split('/')[1]+'/':'/')+'">')</script>"""
 def main():
     D=R+'/docs';V=R+'/preview'
     for o in(D,V):shutil.rmtree(o,ignore_errors=True);shutil.copytree(R+'/src/assets',o+'/assets');shutil.copytree(R+'/src/fonts',o+'/fonts')
@@ -149,7 +151,7 @@ def main():
         q=f'index.php/{a}/' if a else 'index.php/';r='../'*q.count('/')+b
         write(f'{D}/{q}index.html',f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Irish Islands Federation</title><link rel="canonical" href="{SITE}/{b}"><meta http-equiv="refresh" content="0;url={r}"><a href="{r}">Continue to the new page</a></html>\n')
     w=''.join(f'<div lang="{l}"><h1>{C[l].UI["nf"]}</h1><p>{C[l].UI["nfp"]}</p><p><a class="b" href="{path(l,"home") or "./"}">{C[l].UI["nfb"]}</a></p></div>' for l in C)
-    write(D+'/404.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><script>document.write('<base href="'+(location.hostname.endsWith('.github.io')?'/'+location.pathname.split('/')[1]+'/':'/')+'">')</script><link rel="stylesheet" href="assets/style.css"></head><body><main class="w band two">{w}</main></body></html>\n')
+    write(D+'/404.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title>{BASE}<link rel="stylesheet" href="assets/style.css"></head><body><main class="w band two">{w}</main></body></html>\n')
     router='''<script>(()=>{const V=[...document.querySelectorAll('[data-v]')],show=first=>{const h=location.hash.slice(1);if(h&&!V.some(x=>x.dataset.v===h)&&document.getElementById(h)){document.getElementById(h).focus();return}
 const v=V.find(x=>x.dataset.v===h)||V[0];V.forEach(x=>x.hidden=x!==v);document.documentElement.lang=v.lang==='ga'?'ga':'en-IE';document.querySelectorAll('nav.open').forEach(n=>n.classList.remove('open'));document.querySelectorAll('.menu').forEach(b=>b.closeMenu());if(!first){scrollTo(0,0);v.querySelector('main').focus({preventScroll:true})}};
 addEventListener('hashchange',()=>show());show(true)})()</script>'''
