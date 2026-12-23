@@ -14,7 +14,7 @@ GitHub adds a file called `CNAME` to `docs` when you set the domain. The build c
 - [ ] Federation sign-off on content, name and address
 - [ ] Fluent speaker has checked `src/content_ga.py`
 - [ ] Gaps in the content log (`CONTENT-LOG.md`, kept outside this public repository) filled
-- [ ] Original logo file saved over `src/assets/logo.png` (the current one is cropped, from Facebook)
+- [ ] Federation has approved the redrawn logo (`src/assets/logo.svg`), or supplied the original file
 - [ ] Email address and postal address confirmed
 - [ ] Privacy notice reviewed by the Federation
 - [ ] In `build.py`, set `DRAFT=False` and check `SITE`. This removes the "New in this draft" labels and lets search engines list the site. It also removes links to the old site's text, which stop working when the domain moves.

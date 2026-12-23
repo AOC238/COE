@@ -95,3 +95,7 @@ label{font-size:1.125rem}input,textarea,select{font-size:1.125rem;min-height:54p
 .hero .sub{font-size:clamp(1.375rem,3vw,1.75rem);font-weight:600;line-height:1.25;margin:10px 0 0}
 @media(max-width:560px){.name small{display:block;font-size:.8125rem;margin-top:2px}.name{font-size:1rem;line-height:1.2}}
 @media(max-width:420px){.menu svg{display:none}.menu{padding:0 12px;font-size:1rem}.name{gap:7px;font-size:.9375rem}.name img{width:42px;height:42px}}
+/* Full logo beside the name */
+header .name img{width:auto;height:90px;border-radius:4px;padding:3px;background:#fff}.name{gap:16px;padding:6px 0}html{scroll-padding-top:120px}.map{top:124px}
+@media(max-width:560px){header .name img{height:74px}.name{gap:10px;padding:5px 0}}
+@media(max-width:1100px){.js nav.main.open{max-height:calc(100dvh - 110px)}}
